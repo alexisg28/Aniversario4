@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Invitación Interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #ffd6e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      max-width: 600px;
+      background: #fff;
+      border: 4px solid #ffb6c1;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+      text-align: center;
+      padding: 40px 30px;
+      transition: all 0.5s ease-in-out;
+      animation: fadeIn 1s ease forwards;
+      display: none;
+      position: relative;
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+      color: #ff1493;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: #d63384;
+      font-size: 20px;
+      margin-top: 30px;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff85c1;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Paso 1 -->
+  <div class="card active" id="step1">
+    <h2>💖 Te invito a celebrar <br> 4 años de amor 💖</h2>
+    <h3>¿Aceptas?</h3>
+    <button onclick="accepted()">Sí</button>
+    <button onclick="declined()">No</button>
+  </div>
+
+  <!-- Paso 2 -->
+  <div class="card" id="step2">
+    <h2>Sabía que aceptarías 💕</h2>
+    <img src="https://media1.tenor.com/m/QaPEi-tcFXQAAAAd/gato-besando-a-la-camara.gif" alt="Sabía que aceptarías">
+    <h3>¿Quieres saber dónde?</h3>
+    <button onclick="wantsToKnow()">Sí</button>
+    <button onclick="doesntWantToKnow()">No</button>
+  </div>
+
+  <!-- Paso 3 -->
+  <div class="card" id="step3">
+    <h2 id="locationMessage"></h2>
+    <h3>¿Quieres saber cuándo?</h3>
+    <button onclick="showDate()">Sí</button>
+    <button onclick="showDateNo()">No</button>
+  </div>
+
+  <!-- Paso Final -->
+  <div class="card" id="step4">
+    <h2>📅 18/08/2025 a las 5:30 PM</h2>
+    <h3>Pdta: Salimos de nuestro hogar a las 5:00 PM 💘</h3>
+    <img src="https://media1.tenor.com/m/FJ8KO-aUC9QAAAAC/love-crush.gif" alt="No faltes">
+  </div>
+
+  <!-- Paso Final alternativo -->
+  <div class="card" id="finalstep">
+    <h2>Entonces no me amas😡😡😡</h2>
+    <h3>Pdta: igual te diré </h3>
+    <h3>📅 18/08/2025 a las 5:30 PM </h3>
+    <img src="https://media.tenor.com/VMpOxDqPGjIAAAAM/annoyed-angry.gif" alt="No faltes">
+  </div>
+
+  <script>
+    function goToStep(currentId, nextId) {
+      document.getElementById(currentId).classList.remove('active');
+      document.getElementById(nextId).classList.add('active');
+    }
+
+    function accepted() {
+      goToStep('step1', 'step2');
+    }
+
+    function declined() {
+      alert("Ups... no puedes decir que no 😢");
+    }
+
+    function wantsToKnow() {
+      document.getElementById('locationMessage').textContent = "No te lo diré 😜";
+      goToStep('step2', 'step3');
+    }
+
+    function doesntWantToKnow() {
+      document.getElementById('locationMessage').textContent = "Igual no te lo iba a decir 😏";
+      goToStep('step2', 'step3');
+    }
+
+    function showDate() {
+      goToStep('step3', 'step4');
+    }
+
+    function showDateNo() {
+      goToStep('step3', 'finalstep');
+    }
+  </script>
+</body>
+</html>
